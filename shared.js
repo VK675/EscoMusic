@@ -1,4 +1,6 @@
 // Общие мелочи для страниц: здесь нет работы с базой
+import { hasConsent } from "./consent.js";
+
 export const MONTH_NAMES = [
   "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
   "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
@@ -29,8 +31,11 @@ export function monthIndex(key) {
   return Number(key.slice(5, 7)) - 1;
 }
 
+// Картинка с i.ytimg.com показывает IP посетителя Google, поэтому без согласия рисуем цвет месяца
 export function setCover(element, song) {
-  element.style.backgroundImage = `url("https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg")`;
+  element.style.backgroundImage = hasConsent()
+    ? `url("https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg")`
+    : "linear-gradient(140deg, var(--c1), var(--c2))";
 }
 
 export function videoUrl(videoId) {

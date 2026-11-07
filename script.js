@@ -1,3 +1,4 @@
+import { askConsent, hasConsent, onConsentGranted, showConsentIfNeeded } from "./consent.js";
 import {
   MONTH_NAMES,
   byId,
@@ -12,9 +13,9 @@ import { loadSongsByStatus, onSongsChanged } from "./songs.js";
 
 // Свой цвет для каждого месяца: январь, февраль и так далее
 const MONTH_COLORS = [
-  ["#2b5bff", "#00b7d4"], ["#ff2d87", "#7a1fd1"], ["#17b86a", "#00a3a3"], ["#ffb01f", "#ff4d6d"],
-  ["#2fbf4f", "#d4c21a"], ["#ff8a1a", "#ff2d6f"], ["#00a8e8", "#2bd4a0"], ["#ff5a36", "#ffb01f"],
-  ["#00b7a8", "#2b5bff"], ["#ff6a1a", "#c2124f"], ["#6d28ff", "#ff2d87"], ["#1f6fff", "#a01fd1"],
+  ["#5b7fd6", "#4fa3b5"], ["#c96a98", "#8a62c0"], ["#4fa37c", "#4a9c9c"], ["#c99a55", "#c46a7c"],
+  ["#6aa86e", "#a8a24f"], ["#c98a55", "#c4657f"], ["#5a9cc4", "#5ab094"], ["#c4725a", "#c49a52"],
+  ["#4fa39a", "#5b7fd6"], ["#c47a52", "#a84f6e"], ["#8766c9", "#c46a9c"], ["#5f82cf", "#8f62bd"],
 ];
 
 let MONTHS = {};   // песни по месяцам: заполняется из Firestore
@@ -127,7 +128,9 @@ function renderMonths() {
 
   others.forEach(([key, item]) => {
     const button = createElement("button", "month");
-    button.style.background = `linear-gradient(140deg, ${item.c1}, ${item.c2})`;
+    // Мягкие цвета светлее прежних: тёмный слой сверху сохраняет контраст белого текста
+    const shade = "rgba(8, 8, 11, 0.45)";
+    button.style.background = `linear-gradient(${shade}, ${shade}), linear-gradient(140deg, ${item.c1}, ${item.c2})`;
     const count = item.songs.length;
     button.append(
       createElement("strong", "", item.name),
@@ -182,7 +185,7 @@ function setProgress(value) {
   byId("progress-fill").style.transform = `scaleX(${value})`;
 }
 
-// Загружаем код YouTube только после первого клика: до этого плеер не ставит cookies
+// Загружаем код YouTube только после клика и согласия: до этого плеер не ставит cookies
 function loadPlayer() {
   if (apiRequested) return;
   apiRequested = true;
@@ -255,6 +258,11 @@ function resetPlayback(index, started) {
 }
 
 function playSong(index) {
+  if (!hasConsent()) {
+    askConsent(() => playSong(index));
+    return;
+  }
+
   resetPlayback(index, true);
   renderNow();
 
@@ -351,6 +359,8 @@ setInterval(() => {
   if (duration) setProgress(player.getCurrentTime() / duration);
 }, 500);
 
+showConsentIfNeeded();
+
 try {
   await refreshSongs();
   showMonth(defaultMonthKey());
@@ -359,3 +369,6 @@ try {
   showMonth(monthKey);
   byId("month-sub").textContent = "Não foi possível carregar as músicas.";
 }
+
+// Обложки появляются сразу после согласия, без перезагрузки страницы
+onConsentGranted(renderMonthContent);

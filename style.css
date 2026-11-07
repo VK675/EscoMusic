@@ -6,8 +6,8 @@
 }
 
 /* @property позволяет браузеру плавно менять цвет месяца */
-@property --c1 { syntax: "<color>"; inherits: true; initial-value: #6d28ff; }
-@property --c2 { syntax: "<color>"; inherits: true; initial-value: #ff2d87; }
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #8766c9; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #c46a9c; }
 
 :root {
   --bg: #08080b;
@@ -326,6 +326,10 @@ h1 {
   text-align: center;
 }
 
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 6px; }
+.footer-links a, .footer-links button, .login-note a, .consent a, .legal a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-links a:hover, .footer-links button:hover { color: var(--text); }
+
 /* Окно входа: диалог поверх страницы, поэтому музыка не прерывается */
 .login {
   width: min(400px, calc(100% - 24px));
@@ -342,6 +346,7 @@ h1 {
 }
 .login h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.02em; }
 .login-sub { margin-top: 6px; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.login-note { margin-top: 14px; color: var(--muted); font-size: 13px; }
 .login label { display: block; margin: 18px 0 6px; font-size: 14px; }
 .login input, .tools input, .tools select {
   width: 100%;
@@ -416,6 +421,48 @@ h1 {
 .bar-text span { color: var(--muted); font-size: 14px; }
 .bar .ctrl-play { width: 44px; height: 44px; }
 
+/* Баннер согласия: у кнопок одинаковый вид, чтобы отказаться было так же просто */
+.consent {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(760px, calc(100% - 24px));
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(14, 14, 20, 0.82);
+  font-size: 15px;
+  transform: translateX(-50%);
+}
+.consent-actions { display: flex; flex: none; gap: 10px; }
+.consent-button {
+  min-width: 96px;
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.consent-button:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* Страница Privacy */
+.legal { width: min(780px, calc(100% - 32px)); margin: 0 auto; padding-top: 130px; }
+.legal h1 { font-size: clamp(38px, 7vw, 60px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; }
+.legal h2 { margin: 44px 0 10px; font-size: 26px; font-weight: 400; letter-spacing: -0.01em; }
+.legal p, .legal ul { margin-top: 10px; }
+.legal ul { padding-left: 20px; list-style: disc; }
+.legal li { margin-top: 6px; }
+.legal-date { color: var(--muted); font-size: 15px; }
+.legal-table { margin-top: 14px; overflow-x: auto; }
+.legal table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 15px; }
+.legal th, .legal td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.legal th { color: var(--muted); font-weight: 500; }
+.legal-action { margin-top: 16px; }
+.legal .consent-button { text-decoration: none; }
+
 @media (max-width: 800px) {
   body { font-size: 16px; }
   .now { grid-template-columns: 1fr; }
@@ -425,6 +472,8 @@ h1 {
   .track { grid-template-columns: 24px 50px minmax(0, 1fr); gap: 10px; padding: 10px 6px; }
   .track-state { display: none; }
   .track-class { grid-column: 3; justify-self: start; margin-top: -4px; }
+  .consent { flex-direction: column; align-items: stretch; gap: 12px; }
+  .consent-button { flex: 1; }
 }
 
 @media (max-width: 420px) {

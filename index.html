@@ -73,7 +73,12 @@
   </main>
 
   <footer class="footer">
-    <p>EscoMusic · Vídeos e capas do YouTube. Ao tocar uma música, o leitor do YouTube é carregado.</p>
+    <p>EscoMusic · Vídeos e capas do YouTube.</p>
+    <p class="footer-links">
+      <a href="privacy.html">Privacidade</a>
+      <a href="privacy.html#cookies">Cookies</a>
+      <button type="button" data-consent-open>Preferências de cookies</button>
+    </p>
   </footer>
 
   <div class="bar glass" id="bar">
@@ -109,6 +114,7 @@
       <input id="login-password" name="password" type="password" autocomplete="current-password" required>
       <button type="submit" class="login-submit">Entrar</button>
       <p class="login-status" id="login-status" role="status"></p>
+      <p class="login-note">Usamos o teu email só para entrares no site. <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a></p>
     </form>
   </dialog>
 
@@ -143,6 +149,7 @@
     <button type="button" class="panel-out" id="sign-out">Sair</button>
   </dialog>
 
+  <script type="module" src="consent.js"></script>
   <script type="module" src="script.js"></script>
   <script type="module" src="auth.js"></script>
 </body>
