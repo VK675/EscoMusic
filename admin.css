@@ -1,0 +1,113 @@
+/* Цвета статусов песни */
+:root {
+  --pending: #ffd479;
+  --approved: #8fe3b0;
+  --rejected: #ffb4b4;
+}
+
+.admin-main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 110px 0 70px;
+}
+.admin-gate { padding: 80px 0; color: var(--muted); font-size: 19px; text-align: center; }
+.admin-title {
+  margin-bottom: 22px;
+  font-size: clamp(38px, 5vw, 56px);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+/* Цифры, они же фильтры по статусу */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s;
+}
+.stat:hover { background: rgba(255, 255, 255, 0.1); }
+.stat.active { border-color: rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.14); }
+.stat strong { display: block; font-size: 34px; font-weight: 300; line-height: 1.15; }
+.stat span { color: var(--muted); font-size: 14px; }
+.stat-pending strong { color: var(--pending); }
+.stat-approved strong { color: var(--approved); }
+.stat-rejected strong { color: var(--rejected); }
+
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.tools input, .tools select { color-scheme: dark; font-size: 16px; }
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Песни */
+.admin-songs { display: grid; gap: 10px; }
+.admin-song {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.admin-cover { grid-row: span 2; align-self: start; }
+.admin-text { min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.admin-text strong { display: block; font-size: 18px; font-weight: 500; }
+.admin-text span { display: block; color: var(--muted); font-size: 15px; }
+.admin-text small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.admin-reason { grid-column: 2 / -1; color: var(--rejected); font-size: 14px; }
+.admin-actions { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: 8px; }
+.admin-actions button { padding: 7px 14px; border-radius: 12px; font-size: 14px; }
+.action-approve { background: #fff; color: var(--bg); font-weight: 500; }
+.action-plain { border: 1px solid var(--line); }
+.action-delete { margin-left: auto; border: 1px solid var(--line); color: var(--rejected); }
+.admin-error { margin-top: 12px; color: var(--rejected); font-size: 15px; }
+.admin-error:empty { display: none; }
+.admin-empty { padding: 30px 0; color: var(--muted); text-align: center; }
+
+.chip { padding: 2px 10px; font-size: 13px; }
+.chip-pending { border-color: rgba(255, 212, 121, 0.45); color: var(--pending); }
+.chip-approved { border-color: rgba(143, 227, 176, 0.45); color: var(--approved); }
+.chip-rejected { border-color: rgba(255, 180, 180, 0.45); color: var(--rejected); }
+
+/* Классы за месяц */
+.classes { position: sticky; top: 100px; padding: 20px; border-radius: var(--radius); }
+.classes h2 { font-size: 20px; font-weight: 400; }
+.classes-progress { margin-top: 2px; color: var(--muted); font-size: 14px; }
+.classes-list { display: grid; gap: 8px; margin-top: 14px; }
+.classes-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+}
+
+#reject-dialog .panel-out { display: block; margin: 12px auto 0; }
+
+@media (max-width: 900px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .classes { position: static; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .admin-song { grid-template-columns: 56px minmax(0, 1fr); }
+  .admin-cover { grid-row: auto; }
+  .admin-song > .chip { grid-column: 2; justify-self: start; }
+  .admin-reason, .admin-actions { grid-column: 1 / -1; }
+}

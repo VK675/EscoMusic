@@ -1,0 +1,18 @@
+# Настройки Vercel и локальные файлы Firebase
+.vercel/
+.firebase/
+*-debug.log
+
+# Секреты: сейчас их нет, но случайно попасть в репозиторий они не должны
+.env
+.env.*
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Зависимости, если когда-нибудь появится npm
+node_modules/
+
+# Мусор редактора и системы
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,438 @@
+@font-face {
+  font-family: "Outfit";
+  src: url("fonts/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* @property позволяет браузеру плавно менять цвет месяца */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #6d28ff; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #ff2d87; }
+
+:root {
+  --bg: #08080b;
+  --text: #f1f0f5;
+  --muted: rgba(241, 240, 245, 0.64);
+  --line: rgba(255, 255, 255, 0.1);
+  --radius: 24px;
+  transition: --c1 1.2s ease, --c2 1.2s ease;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: default; }
+ol, ul { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Матовое стекло: прозрачный фон + размытие того, что за ним */
+.glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 50px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+}
+
+/* Над яркими картинками стекло должно быть темнее, иначе текст плохо читается */
+.nav, .bar, .clip-error { background: rgba(14, 14, 20, 0.5); }
+
+/* Цветовое пятно месяца */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.aurora span {
+  position: absolute;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+  opacity: 0.62;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.aurora span:first-child {
+  top: -45vmax;
+  right: -30vmax;
+  background: radial-gradient(circle, var(--c1), transparent 66%);
+}
+.aurora span:last-child {
+  bottom: -55vmax;
+  left: -25vmax;
+  background: radial-gradient(circle, var(--c2), transparent 66%);
+  animation-delay: -13s;
+}
+@keyframes drift {
+  to { transform: translate(-9vmax, 7vmax) scale(1.12); }
+}
+
+/* Меню */
+.nav {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(900px, calc(100% - 24px));
+  padding: 10px 12px 10px 24px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+.logo { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+.nav nav { display: flex; align-items: center; gap: 2px; }
+.nav nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: rgba(241, 240, 245, 0.82);
+  font-size: 15px;
+  transition: background 0.2s, color 0.2s;
+}
+.nav nav a:hover { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+
+.nav-login {
+  margin-left: 6px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.2s;
+}
+.nav-login:hover { transform: scale(1.04); }
+
+/* Первый экран */
+.hero {
+  --r: calc(clamp(110px, min(31vw, 40svh), 450px) * 1.28);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 0 20px 9vh;
+  overflow-x: clip;
+  text-align: center;
+}
+.arc { position: absolute; left: 50%; top: calc(100svh - 9vh - 175px); width: 0; height: 0; }
+.arc-item {
+  --size: calc(clamp(54px, min(9.4vw, 14svh), 132px) * var(--scale));
+  --pos: translate(calc(var(--x) * var(--r)), calc(var(--y) * var(--r)));
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 26%;
+  transform: var(--pos) rotate(var(--a));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s ease;
+  animation: pop 0.7s both;
+}
+.arc-item:hover { transform: var(--pos) rotate(0deg) scale(1.1); }
+@keyframes pop { from { opacity: 0; scale: 0.7; } }
+
+.hero-text { position: relative; }
+.eyebrow, .label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(56px, 10.5vw, 150px);
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.hero-sub { margin-top: 10px; color: var(--muted); font-size: 19px; text-wrap: balance; }
+
+/* Сейчас играет */
+.now {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 20px;
+  width: min(1120px, calc(100% - 40px));
+  margin: 40px auto 0;
+}
+.clip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #15151b center / cover no-repeat;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+.clip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.clip-start {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--bg);
+  transition: transform 0.2s;
+}
+.clip-start:hover { transform: scale(1.07); }
+.clip-start svg { width: 32px; height: 32px; fill: currentColor; }
+.clip.started .clip-start { display: none; }
+.clip-error { position: relative; padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+.now-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px;
+  border-radius: var(--radius);
+}
+.now-card h2 {
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.now-artist { margin-top: 6px; font-size: 19px; }
+.now-class { margin-top: 18px; color: var(--muted); font-size: 15px; }
+.now-class strong { color: var(--text); font-weight: 500; }
+.playing #now-label { color: var(--text); }
+
+.progress {
+  height: 4px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.controls { display: flex; align-items: center; gap: 8px; }
+.now-card .controls { justify-content: center; margin-top: 20px; }
+.ctrl {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.2s;
+}
+.ctrl:hover { background: rgba(255, 255, 255, 0.12); }
+.ctrl svg { width: 22px; height: 22px; fill: currentColor; }
+.ctrl-play { width: 56px; height: 56px; background: #fff; color: var(--bg); }
+.ctrl-play:hover { background: #fff; transform: scale(1.06); }
+.ctrl-play .i-pause, .playing .ctrl-play .i-play { display: none; }
+.playing .ctrl-play .i-pause { display: block; }
+
+/* Общие блоки */
+.block { width: min(1120px, calc(100% - 40px)); margin: 90px auto 0; }
+.block-title {
+  margin-bottom: 20px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+/* Список песен */
+.tracks { border-top: 1px solid var(--line); }
+.tracks li { border-bottom: 1px solid var(--line); }
+.track {
+  display: grid;
+  grid-template-columns: 34px 60px minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  text-align: left;
+  transition: background 0.2s;
+}
+.track:hover, .track.active { background: rgba(255, 255, 255, 0.08); }
+.track-num { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+/* Картинка YouTube содержит чёрные полосы сверху и снизу: увеличиваем, чтобы их обрезать */
+.cover {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: #15151b center / auto 136% no-repeat;
+}
+.track-title { display: block; overflow: hidden; font-size: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.track-artist { display: block; color: var(--muted); font-size: 15px; }
+.track-class, .chip {
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.track-state { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 18px; }
+.track-state svg { width: 22px; height: 22px; fill: currentColor; opacity: 0; transition: opacity 0.2s; }
+.track:hover .track-state svg { opacity: 1; }
+.track.active .track-state svg { display: none; }
+.eq { display: none; width: 3px; height: 100%; border-radius: 2px; background: #fff; transform: scaleY(0.35); transform-origin: bottom; }
+.track.active .eq { display: block; }
+.playing .track.active .eq { animation: eq 0.9s ease-in-out infinite alternate; }
+.eq:nth-child(2) { animation-delay: -0.3s !important; }
+.eq:nth-child(3) { animation-delay: -0.6s !important; }
+@keyframes eq { to { transform: scaleY(1); } }
+
+/* Архив */
+.months { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.month {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 170px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  transition: transform 0.25s;
+}
+.month:hover { transform: translateY(-4px); }
+.months-empty { color: var(--muted); }
+.month strong { font-size: 28px; font-weight: 300; letter-spacing: -0.01em; }
+.month span { font-size: 15px; }
+
+.footer {
+  margin-top: 90px;
+  padding: 26px 20px 120px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Окно входа: диалог поверх страницы, поэтому музыка не прерывается */
+.login {
+  width: min(400px, calc(100% - 24px));
+  margin: auto;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: rgba(20, 20, 28, 0.72);
+  color: var(--text);
+}
+.login::backdrop {
+  background: rgba(5, 5, 8, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.login h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.02em; }
+.login-sub { margin-top: 6px; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.login label { display: block; margin: 18px 0 6px; font-size: 14px; }
+.login input, .tools input, .tools select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  font: inherit;
+}
+.login input:focus { border-color: #fff; outline: none; }
+.login-submit {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--bg);
+  font-weight: 500;
+}
+.login-status { min-height: 22px; margin-top: 12px; color: var(--muted); font-size: 14px; text-align: center; }
+.login-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.login-close:hover { background: rgba(255, 255, 255, 0.12); }
+.login-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* Панель старосты и админа */
+.panel { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
+.panel-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.panel-section h3 { font-size: 20px; font-weight: 400; }
+.panel-out {
+  margin-top: 22px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.panel-out:hover { color: var(--text); }
+.panel-link { display: block; text-align: center; }
+
+/* Плавающая панель внизу */
+.bar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(560px, calc(100% - 24px));
+  padding: 8px 12px 8px 8px;
+  border-radius: 22px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 24px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.bar.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.bar-cover { flex: none; width: 50px; }
+.bar-text { flex: 1; min-width: 0; line-height: 1.25; }
+.bar-text strong, .bar-text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-text strong { font-weight: 500; }
+.bar-text span { color: var(--muted); font-size: 14px; }
+.bar .ctrl-play { width: 44px; height: 44px; }
+
+@media (max-width: 800px) {
+  body { font-size: 16px; }
+  .now { grid-template-columns: 1fr; }
+  .nav { padding-left: 18px; gap: 8px; }
+  .nav nav a { padding: 7px 9px; font-size: 14px; }
+  .nav-login { padding: 6px 13px; font-size: 14px; }
+  .track { grid-template-columns: 24px 50px minmax(0, 1fr); gap: 10px; padding: 10px 6px; }
+  .track-state { display: none; }
+  .track-class { grid-column: 3; justify-self: start; margin-top: -4px; }
+}
+
+@media (max-width: 420px) {
+  .logo { font-size: 17px; }
+  .nav nav a { padding: 7px 6px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

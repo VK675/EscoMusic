@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moderação · EscoMusic</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav glass">
+    <a class="logo" href="index.html">EscoMusic</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Site</a>
+      <button type="button" class="nav-login" id="sign-out" hidden>Sair</button>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <p class="admin-gate" id="gate" role="status">A carregar...</p>
+
+    <div id="dashboard" hidden>
+      <h1 class="admin-title">Moderação</h1>
+
+      <div class="stats" id="stats" role="group" aria-label="Filtrar por estado"></div>
+
+      <p class="admin-error" id="action-status" role="alert"></p>
+
+      <div class="tools">
+        <input type="search" id="search" placeholder="Procurar música, artista ou turma" aria-label="Procurar">
+        <select id="month" aria-label="Mês"></select>
+      </div>
+
+      <div class="admin-grid">
+        <section aria-label="Músicas">
+          <ul class="admin-songs" id="songs"></ul>
+          <p class="admin-empty" id="songs-empty" hidden>Não há músicas com estes filtros.</p>
+        </section>
+
+        <aside class="classes glass" aria-labelledby="classes-title">
+          <h2 id="classes-title"></h2>
+          <p class="classes-progress" id="classes-progress"></p>
+          <ul class="classes-list" id="classes"></ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="login glass" id="reject-dialog" aria-labelledby="reject-title">
+    <h2 id="reject-title">Rejeitar</h2>
+    <p class="login-sub" id="reject-song"></p>
+    <form id="reject-form">
+      <label for="reject-reason">Motivo para a turma</label>
+      <input id="reject-reason" name="reason" type="text" maxlength="200" required>
+      <button type="submit" class="login-submit">Rejeitar música</button>
+      <button type="button" class="panel-out" id="reject-cancel">Cancelar</button>
+      <p class="login-status" id="reject-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

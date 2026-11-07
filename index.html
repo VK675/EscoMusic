@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EscoMusic</title>
+  <meta name="description" content="A música escolhida todos os meses pelas turmas da ESCO.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="nav glass">
+    <a class="logo" href="#topo">EscoMusic</a>
+    <nav aria-label="Principal">
+      <a href="#topo" id="nav-mes">Este mês</a>
+      <a href="#arquivo">Arquivo</a>
+      <button type="button" class="nav-login" id="open-login">Entrar</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="topo">
+      <div class="arc" id="arc"></div>
+      <div class="hero-text">
+        <p class="eyebrow">Música de</p>
+        <h1 id="month-name"></h1>
+        <p class="hero-sub" id="month-sub"></p>
+      </div>
+    </section>
+
+    <section class="now" id="agora" aria-label="A tocar agora" hidden>
+      <div class="clip" id="clip">
+        <div id="yt-player"></div>
+        <button type="button" class="clip-start" data-action="toggle" aria-label="Tocar vídeo">
+          <svg viewBox="0 0 24 24"><path d="M7 4.5v15L20 12z"/></svg>
+        </button>
+        <a class="clip-error glass" id="clip-error" target="_blank" rel="noopener" hidden>Este vídeo não pode tocar aqui. Ver no YouTube</a>
+      </div>
+      <div class="now-card glass">
+        <p class="label" id="now-label">A seguir</p>
+        <h2 id="now-title"></h2>
+        <p class="now-artist" id="now-artist"></p>
+        <p class="now-class">Escolhida por <strong id="now-class"></strong></p>
+        <div class="progress" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></div>
+        <div class="controls">
+          <button type="button" class="ctrl" data-action="prev" aria-label="Música anterior">
+            <svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg>
+          </button>
+          <button type="button" class="ctrl ctrl-play" data-action="toggle" aria-label="Tocar">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L20 12z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>
+          </button>
+          <button type="button" class="ctrl" data-action="next" aria-label="Música seguinte">
+            <svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="lista" aria-labelledby="lista-titulo" hidden>
+      <h2 class="block-title" id="lista-titulo">Lista do mês</h2>
+      <ol class="tracks" id="tracks"></ol>
+    </section>
+
+    <section class="block" id="arquivo" aria-labelledby="arquivo-titulo">
+      <h2 class="block-title" id="arquivo-titulo">Arquivo</h2>
+      <div class="months" id="months"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>EscoMusic · Vídeos e capas do YouTube. Ao tocar uma música, o leitor do YouTube é carregado.</p>
+  </footer>
+
+  <div class="bar glass" id="bar">
+    <span class="cover bar-cover" id="bar-cover"></span>
+    <div class="bar-text">
+      <strong id="bar-title"></strong>
+      <span id="bar-artist"></span>
+    </div>
+    <div class="controls">
+      <button type="button" class="ctrl" data-action="prev" aria-label="Música anterior">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg>
+      </button>
+      <button type="button" class="ctrl ctrl-play" data-action="toggle" aria-label="Tocar">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L20 12z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>
+      </button>
+      <button type="button" class="ctrl" data-action="next" aria-label="Música seguinte">
+        <svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <dialog class="login glass" id="login" aria-labelledby="login-title">
+    <button type="button" class="login-close" id="close-login" aria-label="Fechar">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="login-title">Entrar</h2>
+    <p class="login-sub">Só para delegados de turma. As contas são criadas pelo administrador.</p>
+    <form id="login-form">
+      <label for="login-email">Email</label>
+      <input id="login-email" name="email" type="email" autocomplete="username" required>
+      <label for="login-password">Palavra-passe</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="login-submit">Entrar</button>
+      <p class="login-status" id="login-status" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog class="login panel glass" id="panel" aria-labelledby="panel-title">
+    <button type="button" class="login-close" id="close-panel" aria-label="Fechar">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h2 id="panel-title">Painel</h2>
+    <p class="login-sub" id="panel-who"></p>
+
+    <section class="panel-section" id="delegate-section" hidden>
+      <h3>A música da turma</h3>
+      <p class="login-sub" id="delegate-state"></p>
+      <form id="song-form" hidden>
+        <label for="song-link">Ligação do YouTube</label>
+        <input id="song-link" name="link" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+        <label for="song-title">Título</label>
+        <input id="song-title" name="title" type="text" maxlength="100" required>
+        <label for="song-artist">Artista</label>
+        <input id="song-artist" name="artist" type="text" maxlength="100" required>
+        <button type="submit" class="login-submit">Enviar para aprovação</button>
+        <p class="login-status" id="song-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel-section" id="admin-section" hidden>
+      <h3>Moderação</h3>
+      <p class="login-sub" id="pending-count"></p>
+      <a class="login-submit panel-link" href="admin.html" target="_blank" rel="noopener">Abrir painel de moderação</a>
+    </section>
+
+    <button type="button" class="panel-out" id="sign-out">Sair</button>
+  </dialog>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
