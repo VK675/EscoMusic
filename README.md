@@ -2,7 +2,7 @@
 
 Every month each class at my school, ESCO in Torres Vedras, picks one song, and the whole school listens to the list here. Built in plain HTML, CSS and JavaScript on Firebase and hosted on Vercel.
 
-**Live:** [escomusic.vercel.app](https://escomusic.vercel.app) · the site is in Portuguese · in use since November 2026: 14 songs in the first month
+**Live:** [escomusic.vercel.app](https://escomusic.vercel.app) · the site is in Portuguese · used by the school in November 2026: 14 songs from classes and teachers
 
 <p>
   <img src="docs/home.jpg" alt="The November page: the song covers in an arc above the word Novembro and the line 14 songs chosen by the classes of ESCO" width="72%">
